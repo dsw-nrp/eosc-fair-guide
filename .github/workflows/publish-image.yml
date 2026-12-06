@@ -132,7 +132,7 @@ jobs:
           python -c 'from pathlib import Path; lines = Path("health-headers.txt").read_text().splitlines(); assert any(line.casefold() == "cache-control: no-store" for line in lines)'
           curl -fsS http://127.0.0.1:8080/assets/data/ui.js -o image-ui.js
           python scripts/image_release.py verify --health health.json --identity .cache/image/identity.json --config image-ui.js --commit "$RELEASE_COMMIT"
-      - uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
       - name: Sign the image
         run: cosign sign --yes "$IMAGE@${{ steps.digest.outputs.digest }}"
       - name: Attest the build provenance
@@ -167,7 +167,7 @@ jobs:
       - name: Upload the scan to code scanning
         if: steps.scan.outcome == 'success'
         continue-on-error: true
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: trivy.sarif
           category: trivy-image
